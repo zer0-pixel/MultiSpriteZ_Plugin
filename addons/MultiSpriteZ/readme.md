@@ -1,2 +1,2 @@
 <h1>This is the plugin folder.</h1><br>
-Upload C# files here.
+Upload C# and gd plugin files here.
