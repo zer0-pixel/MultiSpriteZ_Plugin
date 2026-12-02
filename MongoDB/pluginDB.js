@@ -16,7 +16,7 @@ db.files.insertMany([
     {
         filename: "asset_finder.gd", 
         status: "complete", 
-        lastModified: new Date()
+        lastModified: new Date("12/1/2026")
     },
     {
         filename: "asset_import.gd", 
