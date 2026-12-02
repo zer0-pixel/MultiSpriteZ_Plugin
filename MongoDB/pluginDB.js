@@ -9,7 +9,7 @@ use("pluginDB");
 db.main.insertOne({
         filename: "plugin.gd", 
         status: "functional", 
-        lastModified: new Date()
+        lastModified: new Date(12/1/2026)
     });
 
 db.files.insertMany([
@@ -21,7 +21,7 @@ db.files.insertMany([
     {
         filename: "asset_import.gd", 
         status: "complete", 
-        lastModified: new Date()
+        lastModified: new Date("12/1/2026")
     }
 ]);
 
