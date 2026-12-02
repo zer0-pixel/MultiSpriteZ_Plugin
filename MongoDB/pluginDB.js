@@ -9,7 +9,7 @@ use("pluginDB");
 db.main.insertOne({
         filename: "plugin.gd", 
         status: "functional", 
-        lastModified: new Date(12/1/2026)
+        lastModified: new Date("12/1/2026")
     });
 
 db.files.insertMany([
