@@ -1,37 +1,35 @@
-[gd_scene load_steps=3 format=3 uid="uid://dbn6va0wolrem"]
+[gd_scene format=3 uid="uid://0dwktqvrlv2d"]
 
-[ext_resource type="Script" uid="uid://dy12rnmrponmp" path="res://addons/plugin/layer_row.gd" id="1_doea6"]
-[ext_resource type="Texture2D" uid="uid://75eps5hefn5p" path="res://icon.svg" id="2_b5kns"]
+[node name="Layer Row" type="MarginContainer"]
+custom_minimum_size = Vector2(0, 150)
+offset_right = 217.0
+offset_bottom = 150.0
+size_flags_horizontal = 3
+mouse_filter = 0
 
-[node name="LayerROw" type="PanelContainer"]
-custom_minimum_size = Vector2(0, 40)
-offset_right = 323.0
-offset_bottom = 79.0
-script = ExtResource("1_doea6")
-
-[node name="MarginContainer" type="MarginContainer" parent="."]
-layout_mode = 2
-size_flags_horizontal = 8
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 5
-theme_override_constants/margin_bottom = 5
-
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+[node name="Button" type="Button" parent="."]
 layout_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
 layout_mode = 2
-texture = ExtResource("2_b5kns")
+mouse_filter = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
-custom_minimum_size = Vector2(170, 0)
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer"]
 layout_mode = 2
-size_flags_horizontal = 8
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
 
-[node name="NodeName" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+[node name="ColorRect" type="ColorRect" parent="HBoxContainer/MarginContainer"]
+custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
-size_flags_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
 
-[node name="Button" type="Button" parent="MarginContainer/HBoxContainer"]
+[node name="Node Name" type="Label" parent="HBoxContainer"]
 layout_mode = 2
-text = ":::"
+text = "HELLO
+"
