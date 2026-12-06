@@ -1,4 +1,34 @@
-[gd_scene format=3 uid="uid://diigaowisef7n"]
+[gd_scene load_steps=2 format=3 uid="uid://diigaowisef7n"]
+
+[ext_resource type="Texture2D" uid="uid://75eps5hefn5p" path="res://Other/icon.svg" id="1_i3auv"]
 
 [node name="Plugin Base Page" type="VBoxContainer"]
-size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+color = Color(0.21820903, 0.548761, 0.6324127, 1)
+
+[node name="MarginContainer2" type="MarginContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="ItemList" type="ItemList" parent="MarginContainer2"]
+layout_mode = 2
+item_count = 2
+fixed_icon_size = Vector2i(128, 128)
+item_0/text = "HI"
+item_0/icon = ExtResource("1_i3auv")
+item_1/text = "Hello"
+item_1/icon = ExtResource("1_i3auv")
