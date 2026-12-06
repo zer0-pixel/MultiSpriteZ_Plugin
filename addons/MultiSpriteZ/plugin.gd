@@ -48,3 +48,5 @@ func scan_scene(scene_root: Node):
 	print("Found ", assets.size(), " assets" )
 	for asset in assets:
 		print(asset.name)
+	if plugin_ui != null:
+		plugin_ui.populate_layers(assets)

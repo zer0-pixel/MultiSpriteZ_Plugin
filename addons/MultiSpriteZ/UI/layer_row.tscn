@@ -1,4 +1,6 @@
-[gd_scene format=3 uid="uid://0dwktqvrlv2d"]
+[gd_scene load_steps=2 format=3 uid="uid://0dwktqvrlv2d"]
+
+[ext_resource type="Script" uid="uid://dv0s1ckd0d1xk" path="res://addons/MultiSpriteZ/UI/layer_row.gd" id="1_nbwui"]
 
 [node name="Layer Row" type="MarginContainer"]
 custom_minimum_size = Vector2(0, 150)
@@ -6,6 +8,7 @@ offset_right = 217.0
 offset_bottom = 150.0
 size_flags_horizontal = 3
 mouse_filter = 0
+script = ExtResource("1_nbwui")
 
 [node name="Button" type="Button" parent="."]
 layout_mode = 2
@@ -22,7 +25,7 @@ theme_override_constants/margin_top = 2
 theme_override_constants/margin_right = 2
 theme_override_constants/margin_bottom = 2
 
-[node name="ColorRect" type="ColorRect" parent="HBoxContainer/MarginContainer"]
+[node name="Node Image" type="TextureRect" parent="HBoxContainer/MarginContainer"]
 custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
 size_flags_horizontal = 4
