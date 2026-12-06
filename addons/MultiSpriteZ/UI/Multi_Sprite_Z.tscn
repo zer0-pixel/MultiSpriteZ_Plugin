@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://diigaowisef7n"]
+
+[node name="Plugin Base Page" type="VBoxContainer"]
+size_flags_horizontal = 3
