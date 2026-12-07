@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://0dwktqvrlv2d"]
+[gd_scene load_steps=3 format=3 uid="uid://0dwktqvrlv2d"]
 
-[ext_resource type="Script" uid="uid://dv0s1ckd0d1xk" path="res://addons/MultiSpriteZ/UI/layer_row.gd" id="1_nbwui"]
+[ext_resource type="Script" uid="uid://k6rthbe5508b" path="res://addons/MultiSpriteZ/UI/layer_row.gd" id="1_nbwui"]
+[ext_resource type="Script" uid="uid://dwjfb2wtooc4m" path="res://addons/MultiSpriteZ/UI/row_button.gd" id="2_7kc3o"]
 
 [node name="Layer Row" type="MarginContainer"]
 custom_minimum_size = Vector2(0, 150)
@@ -12,6 +13,8 @@ script = ExtResource("1_nbwui")
 
 [node name="Button" type="Button" parent="."]
 layout_mode = 2
+toggle_mode = true
+script = ExtResource("2_7kc3o")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="."]
 layout_mode = 2
