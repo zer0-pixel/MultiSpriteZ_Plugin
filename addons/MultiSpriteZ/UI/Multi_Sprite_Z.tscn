@@ -1,23 +1,23 @@
-[gd_scene load_steps=2 format=3 uid="uid://diigaowisef7n"]
+[gd_scene format=3 uid="uid://diigaowisef7n"]
 
-[ext_resource type="Script" uid="uid://bo7j6mdhbrgul" path="res://addons/MultiSpriteZ/UI/Multi_SpriteZ_UI.gd" id="1_r3rkl"]
+[ext_resource type="Script" uid="uid://djiepa3ul10q5" path="res://addons/MultiSpriteZ/UI/Multi_SpriteZ_UI.gd" id="1_r3rkl"]
 
-[node name="Plugin Base Page" type="VBoxContainer"]
+[node name="Plugin Base Page" type="VBoxContainer" unique_id=330205896]
 script = ExtResource("1_r3rkl")
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=882792441]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="ColorRect" type="ColorRect" parent="MarginContainer"]
+[node name="ColorRect" type="ColorRect" parent="MarginContainer" unique_id=933193542]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
 color = Color(0.21820903, 0.548761, 0.6324127, 1)
 
-[node name="MarginContainer2" type="MarginContainer" parent="."]
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=1201441246]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_left = 5
@@ -25,10 +25,64 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer2"]
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer2" unique_id=1652747510]
 layout_mode = 2
 
-[node name="LayerList" type="VBoxContainer" parent="MarginContainer2/ScrollContainer"]
+[node name="LayerList" type="VBoxContainer" parent="MarginContainer2/ScrollContainer" unique_id=302585276]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+
+;ROTATE: Add rotation slider, manual degree input, and reset button.
+[node name="RotationControls" type="VBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="RotationLabel" type="Label" parent="RotationControls"]
+layout_mode = 2
+text = "Rotation (Degrees)"
+
+[node name="RotationRow" type="HBoxContainer" parent="RotationControls"]
+layout_mode = 2
+
+[node name="RotationSlider" type="HSlider" parent="RotationControls/RotationRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = -180.0
+max_value = 180.0
+step = 1.0
+editable = false
+
+[node name="DegreeInput" type="SpinBox" parent="RotationControls/RotationRow"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = -180.0
+max_value = 180.0
+step = 1.0
+suffix = "°"
+editable = false
+
+[node name="ResetRotation" type="Button" parent="RotationControls"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Reset Rotation"
+disabled = true
+
+;FLIP: Add buttons to flip the selected sprite horizontally or vertically
+[node name="FlipControls" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="FlipHorizontal" type="Button" parent="FlipControls"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Flip Horizontal"
+disabled = true
+
+[node name="FlipVertical" type="Button" parent="FlipControls"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Flip Vertical"
+disabled = true
+
