@@ -4,6 +4,7 @@ extends EditorPlugin
 
 var previous_scene: Node = null
 var asset_finder = AssetFinder.new()
+var layer_sort = LayerSort.new()
 
 const UI_SCENE = preload("res://addons/MultiSpriteZ/UI/Multi_Sprite_Z.tscn")
 var plugin_ui: Control = null
@@ -39,14 +40,15 @@ func _process(_delta):
 	if curr_scene == null:
 		print("No Scene is open")
 	else:
-		print("Scene Detected", curr_scene.name)
+		print("\nScene Detected", curr_scene.name)
 		scan_scene(curr_scene)
 
 func scan_scene(scene_root: Node):
 	var assets = asset_finder.find_assets(scene_root)
-
-	print("Found ", assets.size(), " assets" )
+	var sorted_assets = layer_sort.asset_sort(assets)
+	
+	print("\nFound ", assets.size(), " assets:" )
 	for asset in assets:
 		print(asset.name)
 	if plugin_ui != null:
-		plugin_ui.populate_layers(assets)
+		plugin_ui.populate_layers(sorted_assets)
