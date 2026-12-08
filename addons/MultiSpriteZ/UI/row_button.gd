@@ -38,3 +38,8 @@ func _drop_data(at_position: Vector2, data: Variant) -> void:
 		target_index -= 1
 
 	layer_list.move_child(source_row, target_index)
+
+	var ui = layer_list.get_parent().get_parent().get_parent()
+	if ui.has_method("update_layers"):
+		ui.update_layers()
+		print("row moved")
