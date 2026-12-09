@@ -3,6 +3,9 @@ extends Control
 
 var selected_row: Node = null
 
+# Store the sprite awaiting deletion confirmation
+var pending_delete: Node = null
+
 const LAYER_ROW_SCENE = preload("res://addons/MultiSpriteZ/UI/layer_row.tscn")
 
 @onready var layer_list: VBoxContainer = \
@@ -17,7 +20,12 @@ const LAYER_ROW_SCENE = preload("res://addons/MultiSpriteZ/UI/layer_row.tscn")
 @onready var flip_horizontal: Button = %FlipHorizontal
 @onready var flip_vertical: Button = %FlipVertical
 
-# Initialize the rotation and flip controls and connect them to their respective functions
+# Declare variables to access the Delete button and confirmation dialog
+@onready var delete_button: Button = %DeleteButton
+@onready var delete_confirmation: ConfirmationDialog = %DeleteConfirmation
+
+
+# Initialize the rotation, flip, and delete controls & connect them to their respective functions
 func _ready() -> void:
 	# Connect the rotation UI controls to the rotation function to detect and apply changes made by the user
 	rotation_slider.value_changed.connect(_on_rotation_changed)
@@ -28,12 +36,20 @@ func _ready() -> void:
 	flip_horizontal.pressed.connect(func(): SpriteFlip.flip(get_rotation_target(), true))
 	flip_vertical.pressed.connect(func(): SpriteFlip.flip(get_rotation_target(), false))
 
+	# Assign the Godot editor's delete icon to the Delete button
+	delete_button.icon = EditorInterface.get_editor_theme().get_icon("Remove", "EditorIcons")
+
+	# Connect the Delete button to the function that removes the selected layer and sprite
+	delete_button.pressed.connect(_on_delete_pressed)
+
+	# Delete the selected layer only when the user confirms the deletion
+	delete_confirmation.confirmed.connect(_on_delete_confirmed)
+
 
 func populate_layers(assets: Array[Node]) -> void:
 	print("\nPOPULATING LAYERS")
 
-	# Clear the previous sprite selection and update
-	# the rotation controls before rebuilding the layer list.
+	# Clear the previous sprite selection & update the rotation controls before rebuilding the layer list
 	selected_row = null
 	sync_rotation()
 
@@ -118,7 +134,7 @@ func get_rotation_target() -> Node:
 	return asset
 
 
-# Update the rotation and flip controls based on the currently selected sprite
+# Update the rotation, flip, and delete controls based on the currently selected sprite
 func sync_rotation() -> void:
 	var asset = get_rotation_target()
 	var valid = SpriteRotate.can_rotate(asset)
@@ -135,6 +151,9 @@ func sync_rotation() -> void:
 	var flip_valid = SpriteFlip.can_flip(asset)
 	flip_horizontal.disabled = not flip_valid
 	flip_vertical.disabled = not flip_valid
+
+	# Enable the Delete button when a valid layer is selected
+	delete_button.disabled = not LayerDelete.can_delete(asset) or asset == EditorInterface.get_edited_scene_root()
 
 
 # Apply rotation changes to the selected sprite and synchronize the rotation controls
@@ -155,3 +174,45 @@ func _on_rotation_changed(angle: float) -> void:
 
 	sync_rotation()
 	print("Rotate: %s | %.1f° -> %.1f°" % [asset.name, previous, angle])
+
+
+# Display a confirmation dialog before deleting the selected layer and sprite
+func _on_delete_pressed() -> void:
+	var asset = get_rotation_target()
+
+	if delete_button.disabled or not LayerDelete.can_delete(asset):
+		return
+
+	# Store the selected sprite to ensure the correct sprite is deleted upon confirmation
+	pending_delete = asset
+	
+	# Display a warning message with the selected sprite's name and available undo options
+	delete_confirmation.dialog_text = "Are you sure you want to delete the \"%s\" layer and its associated sprite?\n\nYou can restore the deleted layer and sprite using Godot's Undo option (Scene > Undo) or by pressing Ctrl + Z (Cmd + Z on macOS)." % asset.name
+	delete_confirmation.popup_centered()
+
+
+# Delete the stored sprite after the user confirms the deletion
+func _on_delete_confirmed() -> void:
+	var asset = pending_delete
+	pending_delete = null
+
+	# Verify that the sprite still belongs to the current scene
+	var scene = EditorInterface.get_edited_scene_root()
+	if not LayerDelete.can_delete(asset) or scene == null:
+		return
+
+	if asset == scene or not scene.is_ancestor_of(asset):
+		return
+
+	# Delete the layer and sprite with Undo/Redo support
+	LayerDelete.delete_layer(asset, EditorInterface.get_editor_undo_redo(), self)
+
+
+# Refresh the layer list after deleting or restoring a sprite
+func refresh_layers() -> void:
+	var scene = EditorInterface.get_edited_scene_root()
+	if scene == null:
+		return
+
+	var assets = AssetFinder.new().find_assets(scene)
+	populate_layers(LayerSort.new().asset_sort(assets) if not assets.is_empty() else assets)
