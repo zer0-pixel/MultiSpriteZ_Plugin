@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://rhvw63plf1cv"]
+
+[ext_resource type="Texture2D" uid="uid://dakoak5dchopa" path="res://demo/background_blue.svg" id="1_iaivy"]
+[ext_resource type="Texture2D" uid="uid://cavqqwmv4vn3u" path="res://demo/enemy_red.svg" id="2_jljg0"]
+[ext_resource type="Texture2D" uid="uid://dei88ycpk3f82" path="res://demo/player_green.svg" id="3_green"]
+[ext_resource type="Texture2D" uid="uid://bd38vrqtw4p21" path="res://demo/sword.png" id="4_jljg0"]
+
+[node name="SpriteDemo" type="Node2D" unique_id=1024656695]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1899200354]
+position = Vector2(420, 300)
+scale = Vector2(3, 3)
+texture = ExtResource("1_iaivy")
+
+[node name="Enemy" type="Sprite2D" parent="." unique_id=142135426]
+z_index = 1
+position = Vector2(520, 340)
+scale = Vector2(2, 2)
+texture = ExtResource("2_jljg0")
+flip_h = true
+
+[node name="Player" type="Sprite2D" parent="." unique_id=1830760809]
+z_index = 2
+position = Vector2(600, 380)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("3_green")
+
+[node name="Sword" type="Sprite2D" parent="." unique_id=1388875134]
+z_index = 3
+position = Vector2(735, 408.00003)
+scale = Vector2(0.1052976, 0.10558749)
+texture = ExtResource("4_jljg0")
