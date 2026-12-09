@@ -17,6 +17,29 @@ custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
 color = Color(0.21820903, 0.548761, 0.6324127, 1)
 
+;DELETE: Add a toolbar button to delete the selected layer and its associated sprite
+[node name="DeleteButton" type="Button" parent="MarginContainer/ColorRect"]
+unique_name_in_owner = true
+layout_mode = 1
+;Maintain button position when the plugin panel is resized
+anchor_left = 1.0
+anchor_right = 1.0
+;Set the button size and position within the toolbar
+offset_left = -50.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 50.0
+;Display a description when the user hovers over the button
+tooltip_text = "Delete Selected Layer"
+;Disable the Delete button until a valid layer is selected
+disabled = true
+
+;Create a confirmation dialog to prevent accidental deletion
+[node name="DeleteConfirmation" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+title = "Delete Layer?"
+ok_button_text = "Delete"
+
 [node name="MarginContainer2" type="MarginContainer" parent="." unique_id=1201441246]
 layout_mode = 2
 size_flags_vertical = 3
@@ -85,4 +108,3 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "Flip Vertical"
 disabled = true
-
