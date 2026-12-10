@@ -39,6 +39,11 @@ func _ready() -> void:
 	# Assign the Godot editor's delete icon to the Delete button
 	delete_button.icon = EditorInterface.get_editor_theme().get_icon("Remove", "EditorIcons")
 
+	# Assign the Godot editor's icons to the reset rotation and flip buttons
+	reset_rotation.icon = EditorInterface.get_editor_theme().get_icon("Reload", "EditorIcons")
+	flip_horizontal.icon = EditorInterface.get_editor_theme().get_icon("MirrorX", "EditorIcons")
+	flip_vertical.icon = EditorInterface.get_editor_theme().get_icon("MirrorY", "EditorIcons")
+
 	# Connect the Delete button to the function that removes the selected layer and sprite
 	delete_button.pressed.connect(_on_delete_pressed)
 
