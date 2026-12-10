@@ -56,7 +56,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-;ROTATE: Add rotation slider, manual degree input, and reset button.
+;ROTATE: Add rotation slider and manual degree input
 [node name="RotationControls" type="VBoxContainer" parent="."]
 layout_mode = 2
 
@@ -85,26 +85,39 @@ step = 1.0
 suffix = "°"
 editable = false
 
-[node name="ResetRotation" type="Button" parent="RotationControls"]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Reset Rotation"
-disabled = true
-
 ;FLIP: Add buttons to flip the selected sprite horizontally or vertically
-[node name="FlipControls" type="HBoxContainer" parent="."]
+;Add a row of square buttons for reset rotation and flip controls
+[node name="TransformButtons" type="HBoxContainer" parent="."]
 layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 25
 
-[node name="FlipHorizontal" type="Button" parent="FlipControls"]
+;ROTATE: Add a button to reset the selected sprite's rotation
+[node name="ResetRotation" type="Button" parent="TransformButtons"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
-size_flags_horizontal = 3
-text = "Flip Horizontal"
+size_flags_horizontal = 4
+icon_alignment = 1
+tooltip_text = "Reset Rotation"
 disabled = true
 
-[node name="FlipVertical" type="Button" parent="FlipControls"]
+;FLIP: Add a button to flip the selected sprite horizontally
+[node name="FlipHorizontal" type="Button" parent="TransformButtons"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
-size_flags_horizontal = 3
-text = "Flip Vertical"
+size_flags_horizontal = 4
+icon_alignment = 1
+tooltip_text = "Flip Horizontal"
+disabled = true
+
+;FLIP: Add a button to flip the selected sprite vertically
+[node name="FlipVertical" type="Button" parent="TransformButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+icon_alignment = 1
+tooltip_text = "Flip Vertical"
 disabled = true
