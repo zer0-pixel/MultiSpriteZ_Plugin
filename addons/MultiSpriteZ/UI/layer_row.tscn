@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://0dwktqvrlv2d"]
 
-[ext_resource type="Script" uid="uid://k6rthbe5508b" path="res://addons/MultiSpriteZ/UI/layer_row.gd" id="1_nbwui"]
-[ext_resource type="Script" uid="uid://dwjfb2wtooc4m" path="res://addons/MultiSpriteZ/UI/row_button.gd" id="2_7kc3o"]
+[ext_resource type="Script" uid="uid://jmd2d4ug7jfe" path="res://addons/MultiSpriteZ/UI/layer_row.gd" id="1_nbwui"]
+[ext_resource type="Script" uid="uid://cotooy0t3n2yt" path="res://addons/MultiSpriteZ/UI/row_button.gd" id="2_7kc3o"]
 
 [node name="Layer Row" type="MarginContainer"]
 custom_minimum_size = Vector2(0, 150)

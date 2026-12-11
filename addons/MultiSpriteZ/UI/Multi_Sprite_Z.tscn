@@ -1,46 +1,82 @@
-[gd_scene format=3 uid="uid://diigaowisef7n"]
+[gd_scene load_steps=6 format=3 uid="uid://diigaowisef7n"]
 
-[ext_resource type="Script" uid="uid://djiepa3ul10q5" path="res://addons/MultiSpriteZ/UI/Multi_SpriteZ_UI.gd" id="1_r3rkl"]
+[ext_resource type="Script" uid="uid://bktv5jt2x3k4l" path="res://addons/MultiSpriteZ/UI/Multi_SpriteZ_UI.gd" id="1_r3rkl"]
 
-[node name="Plugin Base Page" type="VBoxContainer" unique_id=330205896]
+[sub_resource type="DPITexture" id="DPITexture_i3auv"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"#e0e0e0\" d=\"m5 1v1h-4v2h14v-2h-4v-1zm-3 4v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-8zm1 2h2v6h-2zm4 0h2v6h-2zm4 0h2v6h-2z\"/></svg>
+"
+base_scale = 2.0
+color_map = {
+Color(1, 0.37254903, 0.37254903, 1): Color(1, 0.47, 0.42, 1),
+Color(0.37254903, 1, 0.5921569, 1): Color(0.45, 0.95, 0.5, 1),
+Color(1, 0.8666667, 0.39607844, 1): Color(1, 0.87, 0.4, 1)
+}
+
+[sub_resource type="DPITexture" id="DPITexture_r3rkl"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"#e0e0e0\" d=\"M5 8a4 4 0 1 1 4 4v2a6 6 0 1 0-6-6H1l3 4 3-4z\"/></svg>
+"
+base_scale = 2.0
+color_map = {
+Color(1, 0.37254903, 0.37254903, 1): Color(1, 0.47, 0.42, 1),
+Color(0.37254903, 1, 0.5921569, 1): Color(0.45, 0.95, 0.5, 1),
+Color(1, 0.8666667, 0.39607844, 1): Color(1, 0.87, 0.4, 1)
+}
+
+[sub_resource type="DPITexture" id="DPITexture_bp1f2"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"none\" stroke=\"#e0e0e0\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M4 6 2 8l2 2M2 8h11m-1-2 2 2-2 2\"/></svg>
+"
+base_scale = 2.0
+color_map = {
+Color(1, 0.37254903, 0.37254903, 1): Color(1, 0.47, 0.42, 1),
+Color(0.37254903, 1, 0.5921569, 1): Color(0.45, 0.95, 0.5, 1),
+Color(1, 0.8666667, 0.39607844, 1): Color(1, 0.87, 0.4, 1)
+}
+
+[sub_resource type="DPITexture" id="DPITexture_7duwr"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"none\" stroke=\"#e0e0e0\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M10 4 8 2 6 4m2-2v11m2-1-2 2-2-2\"/></svg>
+"
+base_scale = 2.0
+color_map = {
+Color(1, 0.37254903, 0.37254903, 1): Color(1, 0.47, 0.42, 1),
+Color(0.37254903, 1, 0.5921569, 1): Color(0.45, 0.95, 0.5, 1),
+Color(1, 0.8666667, 0.39607844, 1): Color(1, 0.87, 0.4, 1)
+}
+
+[node name="Plugin Base Page" type="VBoxContainer"]
 script = ExtResource("1_r3rkl")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=882792441]
+[node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="ColorRect" type="ColorRect" parent="MarginContainer" unique_id=933193542]
+[node name="ColorRect" type="ColorRect" parent="MarginContainer"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
 color = Color(0.21820903, 0.548761, 0.6324127, 1)
 
-;DELETE: Add a toolbar button to delete the selected layer and its associated sprite
 [node name="DeleteButton" type="Button" parent="MarginContainer/ColorRect"]
 unique_name_in_owner = true
 layout_mode = 1
-;Maintain button position when the plugin panel is resized
+anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-;Set the button size and position within the toolbar
 offset_left = -50.0
 offset_top = 10.0
 offset_right = -10.0
 offset_bottom = 50.0
-;Display a description when the user hovers over the button
 tooltip_text = "Delete Selected Layer"
-;Disable the Delete button until a valid layer is selected
 disabled = true
+icon = SubResource("DPITexture_i3auv")
 
-;Create a confirmation dialog to prevent accidental deletion
 [node name="DeleteConfirmation" type="ConfirmationDialog" parent="."]
 unique_name_in_owner = true
 title = "Delete Layer?"
 ok_button_text = "Delete"
 
-[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=1201441246]
+[node name="MarginContainer2" type="MarginContainer" parent="."]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_left = 5
@@ -48,15 +84,14 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer2" unique_id=1652747510]
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer2"]
 layout_mode = 2
 
-[node name="LayerList" type="VBoxContainer" parent="MarginContainer2/ScrollContainer" unique_id=302585276]
+[node name="LayerList" type="VBoxContainer" parent="MarginContainer2/ScrollContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-;ROTATE: Add rotation slider and manual degree input
 [node name="RotationControls" type="VBoxContainer" parent="."]
 layout_mode = 2
 
@@ -73,7 +108,6 @@ layout_mode = 2
 size_flags_horizontal = 3
 min_value = -180.0
 max_value = 180.0
-step = 1.0
 editable = false
 
 [node name="DegreeInput" type="SpinBox" parent="RotationControls/RotationRow"]
@@ -81,43 +115,40 @@ unique_name_in_owner = true
 layout_mode = 2
 min_value = -180.0
 max_value = 180.0
-step = 1.0
-suffix = "°"
 editable = false
+suffix = "°"
 
-;FLIP: Add buttons to flip the selected sprite horizontally or vertically
-;Add a row of square buttons for reset rotation and flip controls
 [node name="TransformButtons" type="HBoxContainer" parent="."]
 layout_mode = 2
-alignment = 1
 theme_override_constants/separation = 25
+alignment = 1
 
-;ROTATE: Add a button to reset the selected sprite's rotation
 [node name="ResetRotation" type="Button" parent="TransformButtons"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 size_flags_horizontal = 4
-icon_alignment = 1
 tooltip_text = "Reset Rotation"
 disabled = true
+icon = SubResource("DPITexture_r3rkl")
+icon_alignment = 1
 
-;FLIP: Add a button to flip the selected sprite horizontally
 [node name="FlipHorizontal" type="Button" parent="TransformButtons"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 size_flags_horizontal = 4
-icon_alignment = 1
 tooltip_text = "Flip Horizontal"
 disabled = true
+icon = SubResource("DPITexture_bp1f2")
+icon_alignment = 1
 
-;FLIP: Add a button to flip the selected sprite vertically
 [node name="FlipVertical" type="Button" parent="TransformButtons"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 size_flags_horizontal = 4
-icon_alignment = 1
 tooltip_text = "Flip Vertical"
 disabled = true
+icon = SubResource("DPITexture_7duwr")
+icon_alignment = 1
