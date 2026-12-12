@@ -6,8 +6,10 @@ var selected_row: Node = null
 # Store the sprite awaiting deletion confirmation
 var pending_delete: Node = null
 
-const LAYER_ROW_SCENE = preload("res://addons/MultiSpriteZ/UI/layer_row.tscn")
+var folders = FolderLayer.new()
 
+const LAYER_ROW_SCENE = preload("res://addons/MultiSpriteZ/UI/layer_row.tscn")
+const FOLDER_ROW_SCENE = preload("res://addons/MultiSpriteZ/UI/folder_row.tscn")
 @onready var layer_list: VBoxContainer = \
 	$MarginContainer2/ScrollContainer/LayerList
 
@@ -212,7 +214,6 @@ func _on_delete_confirmed() -> void:
 	# Delete the layer and sprite with Undo/Redo support
 	LayerDelete.delete_layer(asset, EditorInterface.get_editor_undo_redo(), self)
 
-
 # Refresh the layer list after deleting or restoring a sprite
 func refresh_layers() -> void:
 	var scene = EditorInterface.get_edited_scene_root()
@@ -221,3 +222,12 @@ func refresh_layers() -> void:
 
 	var assets = AssetFinder.new().find_assets(scene)
 	populate_layers(LayerSort.new().asset_sort(assets) if not assets.is_empty() else assets)
+
+# Folder Creation
+func get_folders():
+	var folder = folders.create_folder("test")
+	print("Folder: ", folder["name"])
+	var folder_row = FOLDER_ROW_SCENE.instantiate()
+	layer_list.add_child(folder)
+	folder_row.setup_folder(folder)
+	
