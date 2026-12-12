@@ -57,6 +57,17 @@ custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
 color = Color(0.21820903, 0.548761, 0.6324127, 1)
 
+[node name="CreateFolderButton" type="Button" parent="MarginContainer/ColorRect"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.0
+anchor_right = 0.0
+offset_left = 60.0
+offset_top = 10.0
+offset_right = 100.0
+offset_bottom = 50.0
+tooltip_text = "Create Folder"
+
 [node name="DeleteButton" type="Button" parent="MarginContainer/ColorRect"]
 unique_name_in_owner = true
 layout_mode = 1
