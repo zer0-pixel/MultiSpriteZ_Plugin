@@ -1,0 +1,186 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/MultiSpriteZ/UI/transform_menu.gd" id="1_tmenu"]
+
+[node name="TransformMenu" type="PanelContainer"]
+script = ExtResource("1_tmenu")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 6
+
+[node name="Content" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TargetLabel" type="Label" parent="Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Select a layer to transform"
+text_overrun_behavior = 3
+
+[node name="PositionLabel" type="Label" parent="Margin/Content"]
+layout_mode = 2
+text = "Position"
+
+[node name="PositionRow" type="HBoxContainer" parent="Margin/Content"]
+layout_mode = 2
+
+[node name="PosX" type="SpinBox" parent="Margin/Content/PositionRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Position X (pixels)"
+min_value = -100000.0
+max_value = 100000.0
+step = 0.01
+allow_greater = true
+allow_lesser = true
+editable = false
+prefix = "X"
+suffix = "px"
+
+[node name="PosY" type="SpinBox" parent="Margin/Content/PositionRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Position Y (pixels)"
+min_value = -100000.0
+max_value = 100000.0
+step = 0.01
+allow_greater = true
+allow_lesser = true
+editable = false
+prefix = "Y"
+suffix = "px"
+
+[node name="ScaleLabel" type="Label" parent="Margin/Content"]
+layout_mode = 2
+text = "Scale"
+
+[node name="ScaleRow" type="HBoxContainer" parent="Margin/Content"]
+layout_mode = 2
+
+[node name="ScaleX" type="SpinBox" parent="Margin/Content/ScaleRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Scale X (1 = original size)"
+min_value = -100.0
+max_value = 100.0
+step = 0.001
+allow_greater = true
+allow_lesser = true
+editable = false
+prefix = "X"
+
+[node name="ScaleY" type="SpinBox" parent="Margin/Content/ScaleRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Scale Y (1 = original size)"
+min_value = -100.0
+max_value = 100.0
+step = 0.001
+allow_greater = true
+allow_lesser = true
+editable = false
+prefix = "Y"
+
+[node name="ResetScale" type="Button" parent="Margin/Content/ScaleRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+tooltip_text = "Reset Scale to (1, 1)"
+disabled = true
+icon_alignment = 1
+
+[node name="KeepRatio" type="CheckBox" parent="Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "When on, changing X or Y scales the other one by the same amount so the sprite keeps its shape."
+disabled = true
+button_pressed = true
+text = "Keep aspect ratio"
+
+[node name="RotationLabel" type="Label" parent="Margin/Content"]
+layout_mode = 2
+text = "Rotation (Degrees)"
+
+[node name="RotationRow" type="HBoxContainer" parent="Margin/Content"]
+layout_mode = 2
+
+[node name="RotationSlider" type="HSlider" parent="Margin/Content/RotationRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = -180.0
+max_value = 180.0
+editable = false
+
+[node name="DegreeInput" type="SpinBox" parent="Margin/Content/RotationRow"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = -180.0
+max_value = 180.0
+editable = false
+suffix = "°"
+
+[node name="ResetRotation" type="Button" parent="Margin/Content/RotationRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+tooltip_text = "Reset Rotation"
+disabled = true
+icon_alignment = 1
+
+[node name="FlipRow" type="HBoxContainer" parent="Margin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="FlipLabel" type="Label" parent="Margin/Content/FlipRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Flip"
+
+[node name="FlipHorizontal" type="Button" parent="Margin/Content/FlipRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+tooltip_text = "Flip Horizontal"
+disabled = true
+icon_alignment = 1
+
+[node name="FlipVertical" type="Button" parent="Margin/Content/FlipRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+tooltip_text = "Flip Vertical"
+disabled = true
+icon_alignment = 1
+
+[node name="Separator" type="HSeparator" parent="Margin/Content"]
+layout_mode = 2
+
+[node name="ActionRow" type="HBoxContainer" parent="Margin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="CancelButton" type="Button" parent="Margin/Content/ActionRow"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Put the layer back to how it was before your changes"
+disabled = true
+text = "Cancel"
+
+[node name="SaveButton" type="Button" parent="Margin/Content/ActionRow"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Keep your changes (you can still undo them with Ctrl + Z)"
+disabled = true
+text = "Save"

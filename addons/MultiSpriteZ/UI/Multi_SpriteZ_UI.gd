@@ -13,14 +13,11 @@ const FOLDER_ROW_SCENE = preload("res://addons/MultiSpriteZ/UI/folder_row.tscn")
 @onready var layer_list: VBoxContainer = \
 	$MarginContainer2/ScrollContainer/LayerList
 
-# Declare variables to access and update the rotation UI controls for the selected sprite
-@onready var rotation_slider: HSlider = %RotationSlider
-@onready var degree_input: SpinBox = %DegreeInput
-@onready var reset_rotation: Button = %ResetRotation
-
-# Declare variables to access and update the horizontal and vertical flip buttons
-@onready var flip_horizontal: Button = %FlipHorizontal
-@onready var flip_vertical: Button = %FlipVertical
+# Transform Menu (position, scale, rotation, flip) and the button that opens it.
+# Rotation and flip now live inside the menu (UI/transform_menu.tscn), which
+# still uses SpriteRotate and SpriteFlip to do the work.
+@onready var transform_button: Button = %TransformButton
+@onready var transform_menu = %TransformMenu
 
 # Declare variables to access the Delete button and confirmation dialog
 @onready var delete_button: Button = %DeleteButton
@@ -31,28 +28,36 @@ const FOLDER_ROW_SCENE = preload("res://addons/MultiSpriteZ/UI/folder_row.tscn")
 func _ready() -> void:
 	# Folders
 	get_folders()
-	# Connect the rotation UI controls to the rotation function to detect and apply changes made by the user
-	rotation_slider.value_changed.connect(_on_rotation_changed)
-	degree_input.value_changed.connect(_on_rotation_changed)
-	reset_rotation.pressed.connect(func(): _on_rotation_changed(0.0))
-
-	# Connect the flip buttons to the flip function to apply the selected direction to the sprite
-	flip_horizontal.pressed.connect(func(): SpriteFlip.flip(get_rotation_target(), true))
-	flip_vertical.pressed.connect(func(): SpriteFlip.flip(get_rotation_target(), false))
-
 	# Assign the Godot editor's delete icon to the Delete button
 	delete_button.icon = EditorInterface.get_editor_theme().get_icon("Remove", "EditorIcons")
 
-	# Assign the Godot editor's icons to the reset rotation and flip buttons
-	reset_rotation.icon = EditorInterface.get_editor_theme().get_icon("Reload", "EditorIcons")
-	flip_horizontal.icon = EditorInterface.get_editor_theme().get_icon("MirrorX", "EditorIcons")
-	flip_vertical.icon = EditorInterface.get_editor_theme().get_icon("MirrorY", "EditorIcons")
+	# The Transform button opens/closes the Transform Menu.
+	# Closing it keeps any unsaved changes (they go into Undo history).
+	transform_button.icon = EditorInterface.get_editor_theme().get_icon("ToolMove", "EditorIcons")
+	transform_button.toggled.connect(_on_transform_toggled)
 
 	# Connect the Delete button to the function that removes the selected layer and sprite
 	delete_button.pressed.connect(_on_delete_pressed)
 
 	# Delete the selected layer only when the user confirms the deletion
 	delete_confirmation.confirmed.connect(_on_delete_confirmed)
+
+
+# Keep the plugin's selected layer in step with Godot's own selection
+# (Scene panel / 2D view), so edits always go to the sprite you picked.
+# Checked every frame; it only does work when the selection actually changes.
+var _last_editor_selection: Array = []
+
+func _process(_delta: float) -> void:
+	# Skip while this UI scene itself is open for editing in Godot
+	var edited_root = get_tree().edited_scene_root
+	if edited_root != null and (edited_root == self or edited_root.is_ancestor_of(self)):
+		return
+
+	var nodes: Array = EditorInterface.get_selection().get_selected_nodes()
+	if nodes != _last_editor_selection:
+		_last_editor_selection = nodes
+		_on_editor_selection_changed()
 
 # Folder Creation
 func get_folders():
@@ -67,9 +72,9 @@ func get_folders():
 func populate_layers(assets: Array[Node]) -> void:
 	print("\nPOPULATING LAYERS")
 
-	# Clear the previous sprite selection & update the rotation controls before rebuilding the layer list
+	# Clear the previous sprite selection & update the transform menu and delete button before rebuilding the layer list
 	selected_row = null
-	sync_rotation()
+	sync_selection()
 
 	# Remove existing rows
 	for child in layer_list.get_children():
@@ -91,6 +96,9 @@ func populate_layers(assets: Array[Node]) -> void:
 
 	print("Rows Populated: ", layer_list.get_child_count())
 
+	# Re-select the layer for whatever is selected in Godot after rebuilding the list
+	_on_editor_selection_changed()
+
 	print("Current UI Order:")
 
 	for row in layer_list.get_children():
@@ -109,8 +117,38 @@ func _on_asset_selected(asset: Node) -> void:
 
 	print("Selected asset: ", asset.name)
 
-	# Update the rotation controls to display the current rotation of the newly selected sprite.
-	sync_rotation()
+	# Point the transform menu and delete button at the newly selected sprite.
+	sync_selection()
+
+	# Also select it in Godot (Scene panel, 2D view, Inspector) so both always match
+	var selection := EditorInterface.get_selection()
+	var current := selection.get_selected_nodes()
+	if not (current.size() == 1 and current[0] == asset):
+		selection.clear()
+		selection.add_node(asset)
+		EditorInterface.edit_node(asset)
+
+
+# When something is selected in Godot's Scene panel or 2D view, select the
+# matching layer in the plugin. If it isn't a layer, or several things are
+# selected, the plugin selects nothing so no edit lands on the wrong sprite.
+func _on_editor_selection_changed() -> void:
+	var nodes := EditorInterface.get_selection().get_selected_nodes()
+	var asset: Node = nodes[0] if nodes.size() == 1 else null
+
+	selected_row = null
+	for row in layer_list.get_children():
+		if not "asset_node" in row:
+			continue  # not a layer row (e.g. a folder row)
+		var is_selected: bool = asset != null and row.asset_node == asset
+		row.set_selected(is_selected)
+		if is_selected:
+			selected_row = row
+
+	if selected_row != null:
+		print("Selected in editor: ", asset.name)
+
+	sync_selection()
 
 func update_layers() -> void:
 	print("\nUPDATE_LAYERS CALLED")
@@ -152,46 +190,22 @@ func get_rotation_target() -> Node:
 	return asset
 
 
-# Update the rotation, flip, and delete controls based on the currently selected sprite
-func sync_rotation() -> void:
+# Update the transform menu and delete button based on the currently selected sprite
+func sync_selection() -> void:
 	var asset = get_rotation_target()
-	var valid = SpriteRotate.can_rotate(asset)
-	var angle = SpriteRotate.normalize(SpriteRotate.get_degrees(asset))
 
-	rotation_slider.editable = valid
-	degree_input.editable = valid
-	reset_rotation.disabled = not valid
-
-	rotation_slider.set_value_no_signal(angle)
-	degree_input.set_value_no_signal(angle)
-
-	# Enable or disable the flip buttons when a valid sprite is selected
-	var flip_valid = SpriteFlip.can_flip(asset)
-	flip_horizontal.disabled = not flip_valid
-	flip_vertical.disabled = not flip_valid
+	# The transform menu handles position, scale, rotation, and flip for this sprite
+	transform_menu.set_target(asset)
 
 	# Enable the Delete button when a valid layer is selected
 	delete_button.disabled = not LayerDelete.can_delete(asset) or asset == EditorInterface.get_edited_scene_root()
 
 
-# Apply rotation changes to the selected sprite and synchronize the rotation controls
-func _on_rotation_changed(angle: float) -> void:
-	var asset = get_rotation_target()
-
-	if not SpriteRotate.can_rotate(asset):
-		return
-
-	var previous = SpriteRotate.get_degrees(asset)
-
-	if is_equal_approx(previous, angle):
-		return
-
-	SpriteRotate.set_degrees(asset, angle,
-		EditorInterface.get_editor_undo_redo(),
-		EditorInterface.get_edited_scene_root())
-
-	sync_rotation()
-	print("Rotate: %s | %.1f° -> %.1f°" % [asset.name, previous, angle])
+# Show or hide the transform menu; closing it keeps any unsaved changes
+func _on_transform_toggled(is_open: bool) -> void:
+	transform_menu.visible = is_open
+	if not is_open:
+		transform_menu.save_changes()
 
 
 # Display a confirmation dialog before deleting the selected layer and sprite
@@ -222,6 +236,9 @@ func _on_delete_confirmed() -> void:
 	if asset == scene or not scene.is_ancestor_of(asset):
 		return
 
+	# Keep any unsaved transform changes first so Undo restores them in the right order
+	transform_menu.save_changes()
+
 	# Delete the layer and sprite with Undo/Redo support
 	LayerDelete.delete_layer(asset, EditorInterface.get_editor_undo_redo(), self)
 
@@ -233,7 +250,3 @@ func refresh_layers() -> void:
 
 	var assets = AssetFinder.new().find_assets(scene)
 	populate_layers(LayerSort.new().asset_sort(assets) if not assets.is_empty() else assets)
-
-
-	
-	
