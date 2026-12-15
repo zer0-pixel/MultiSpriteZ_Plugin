@@ -7,6 +7,8 @@ var selected_row: Node = null
 var pending_delete: Node = null
 
 var folders = FolderLayer.new()
+var folder_count: int = 0
+var current_scene: Node = null
 
 const LAYER_ROW_SCENE = preload("res://addons/MultiSpriteZ/UI/layer_row.tscn")
 const FOLDER_ROW_SCENE = preload("res://addons/MultiSpriteZ/UI/folder_row.tscn")
@@ -26,11 +28,15 @@ const FOLDER_ROW_SCENE = preload("res://addons/MultiSpriteZ/UI/folder_row.tscn")
 @onready var delete_button: Button = %DeleteButton
 @onready var delete_confirmation: ConfirmationDialog = %DeleteConfirmation
 
+# Declare a variable to access the Create Folder button
+@onready var create_folder_button: Button = %CreateFolderButton
 
 # Initialize the rotation, flip, and delete controls & connect them to their respective functions
 func _ready() -> void:
-	# Folders
-	get_folders()
+	# Connect the Create Folder button to the folder creation function
+	create_folder_button.pressed.connect(get_folders)
+
+
 	# Connect the rotation UI controls to the rotation function to detect and apply changes made by the user
 	rotation_slider.value_changed.connect(_on_rotation_changed)
 	degree_input.value_changed.connect(_on_rotation_changed)
@@ -42,6 +48,9 @@ func _ready() -> void:
 
 	# Assign the Godot editor's delete icon to the Delete button
 	delete_button.icon = EditorInterface.get_editor_theme().get_icon("Remove", "EditorIcons")
+
+	# Assign the Godot editor's folder icon to the Create Folder button
+	create_folder_button.icon = EditorInterface.get_editor_theme().get_icon("FolderCreate", "EditorIcons")
 
 	# Assign the Godot editor's icons to the reset rotation and flip buttons
 	reset_rotation.icon = EditorInterface.get_editor_theme().get_icon("Reload", "EditorIcons")
@@ -57,10 +66,21 @@ func _ready() -> void:
 # Folder Creation
 func get_folders():
 	print("Folder is calling")
-	var folder = folders.create_folder("test")
-	print("Folder: ", folder["name"])
+	folder_count += 1
+	var folder = folders.create_folder("Folder " + str(folder_count))
 	var folder_row = FOLDER_ROW_SCENE.instantiate()
 	layer_list.add_child(folder_row)
+	# Place the new folder after existing folders and their sprites
+	var insert_index = 0
+	for row in layer_list.get_children():
+		if row == folder_row:
+			continue
+		if "folder_contents" in row:
+			insert_index = row.get_index() + 1
+		elif "asset_node" in row:
+			if row.has_theme_constant_override("margin_left"):
+				insert_index = row.get_index() + 1
+	layer_list.move_child(folder_row, insert_index)
 	folder_row.setup_folder(folder)
 	
 
@@ -71,9 +91,15 @@ func populate_layers(assets: Array[Node]) -> void:
 	selected_row = null
 	sync_rotation()
 
-	# Remove existing rows
+	# Check whether the user switched to a different scene
+	var scene = EditorInterface.get_edited_scene_root()
+
+	# Remove sprite rows, but preserve folders in the same scene
 	for child in layer_list.get_children():
-		child.queue_free()
+		if scene != current_scene or "asset_node" in child:
+			child.queue_free()
+
+	current_scene = scene
 
 	# Force the container to clear references
 	await get_tree().process_frame
@@ -94,12 +120,16 @@ func populate_layers(assets: Array[Node]) -> void:
 	print("Current UI Order:")
 
 	for row in layer_list.get_children():
-		if row.asset_node:
+		# Skip folder rows when displaying the sprite layer order
+		if "asset_node" in row and row.asset_node:
 			print(row.asset_node.name, " : ", row.asset_node.z_index)
 
 
 func _on_asset_selected(asset: Node) -> void:
 	for row in layer_list.get_children():
+		# Skip folder rows when selecting a sprite
+		if not "asset_node" in row:
+			continue
 		var is_selected = row.asset_node == asset
 
 		row.set_selected(is_selected)
@@ -114,7 +144,8 @@ func _on_asset_selected(asset: Node) -> void:
 
 func update_layers() -> void:
 	print("\nUPDATE_LAYERS CALLED")
-	var rows = layer_list.get_children()
+	# Only include sprite rows when updating the layer order
+	var rows = layer_list.get_children().filter(func(row): return "asset_node" in row)
 
 	print("Rows found: ", rows.size())
 

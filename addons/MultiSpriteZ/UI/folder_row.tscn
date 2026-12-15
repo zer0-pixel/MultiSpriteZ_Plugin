@@ -2,8 +2,84 @@
 
 [ext_resource type="Script" uid="uid://b8ej4co1qs7f1" path="res://addons/MultiSpriteZ/UI/folder_row.gd" id="1_js8sk"]
 
+[sub_resource type="Shader" id="Shader_folder_outline"]
+code = "shader_type canvas_item;
+
+void fragment() {
+	vec4 tex = texture(TEXTURE, UV);
+	vec2 size = TEXTURE_PIXEL_SIZE;
+	float edge = min(
+		min(texture(TEXTURE, UV + vec2(size.x, 0.0)).a,
+		    texture(TEXTURE, UV - vec2(size.x, 0.0)).a),
+		min(texture(TEXTURE, UV + vec2(0.0, size.y)).a,
+		    texture(TEXTURE, UV - vec2(0.0, size.y)).a)
+	);
+	COLOR = vec4(mix(vec3(0.05), tex.rgb, edge), tex.a);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_folder_outline"]
+shader = SubResource("Shader_folder_outline")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_folder"]
+bg_color = Color(0.74, 0.74, 0.74, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_left = 3
+corner_radius_bottom_right = 3
+
 [node name="FolderRow" type="MarginContainer" unique_id=917774767]
+custom_minimum_size = Vector2(0, 150)
+size_flags_horizontal = 3
+mouse_filter = 0
 script = ExtResource("1_js8sk")
 
-[node name="Label" type="Label" parent="." unique_id=444333319]
+[node name="Button" type="Button" parent="."]
 layout_mode = 2
+mouse_filter = 2
+focus_mode = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="ExpandButton" type="Button" parent="HBoxContainer"]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 1
+flat = true
+text = ">"
+
+[node name="FolderIcon" type="TextureRect" parent="HBoxContainer"]
+material = SubResource("ShaderMaterial_folder_outline")
+custom_minimum_size = Vector2(64, 64)
+texture_filter = 2
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="IconBorder" type="Panel" parent="HBoxContainer/FolderIcon"]
+show_behind_parent = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_folder")
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=444333319]
+layout_mode = 2
+mouse_filter = 2
+text = "New Folder"
